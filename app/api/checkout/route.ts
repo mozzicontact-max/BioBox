@@ -25,7 +25,16 @@ export async function POST(request: NextRequest) {
     }),
   });
 
-  const result = await chariowRes.json();
+  const rawBody = await chariowRes.text();
+  let result: { data?: unknown; message?: string } = {};
+  try {
+    result = rawBody ? JSON.parse(rawBody) : {};
+  } catch {
+    return NextResponse.json(
+      { message: "Réponse invalide de Chariow", raw: rawBody },
+      { status: chariowRes.status || 502 }
+    );
+  }
 
-  return NextResponse.json(result.data, { status: chariowRes.status });
+  return NextResponse.json(result.data ?? result, { status: chariowRes.status });
 }
