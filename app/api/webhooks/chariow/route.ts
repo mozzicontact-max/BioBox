@@ -4,34 +4,30 @@ export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
   const payload = await request.json();
-  const event = payload.event;
 
-  switch (event) {
-    case "successful.sale":
-      console.log(
-        "[chariow pulse] successful.sale",
-        payload.sale?.id,
-        payload.customer?.email
-      );
-      break;
-    case "abandoned.sale":
-      console.log("[chariow pulse] abandoned.sale", payload.sale?.id);
-      break;
-    case "failed.sale":
-      console.log("[chariow pulse] failed.sale", payload.sale?.id);
-      break;
-    case "license.activated":
-    case "license.expired":
-    case "license.issued":
-    case "license.revoked":
-      console.log(`[chariow pulse] ${event}`, payload.license?.id);
-      break;
-    case "affiliate.joined":
-      console.log("[chariow pulse] affiliate.joined", payload.affiliate?.id);
-      break;
-    default:
-      console.log("[chariow pulse] unhandled event", event);
+  if (payload?.event !== "successful.sale" || !payload?.sale?.id) {
+    return NextResponse.json({ ok: true }, { status: 200 });
   }
 
-  return NextResponse.json({ received: true }, { status: 200 });
+  try {
+    const saleRes = await fetch(
+      `https://api.chariow.com/v1/sales/${payload.sale.id}`,
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.CHARIOW_API_KEY}`,
+        },
+      }
+    );
+
+    const result = await saleRes.json();
+    const sale = result.data;
+
+    if (sale?.status === "completed") {
+      console.log("Accès débloqué pour " + sale.customer.email);
+    }
+  } catch (error) {
+    console.error("[chariow webhook] failed to fetch sale", error);
+  }
+
+  return NextResponse.json({ ok: true }, { status: 200 });
 }
