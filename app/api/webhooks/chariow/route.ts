@@ -1,34 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import crypto from "node:crypto";
 
 export const runtime = "nodejs";
 
-function isValidSignature(rawBody: string, signature: string | null) {
-  const secret = process.env.CHARIOW_WEBHOOK_SECRET;
-  if (!signature || !secret) return false;
-
-  const expected = crypto
-    .createHmac("sha256", secret)
-    .update(rawBody)
-    .digest("hex");
-
-  const expectedBuffer = Buffer.from(expected);
-  const signatureBuffer = Buffer.from(signature);
-
-  if (expectedBuffer.length !== signatureBuffer.length) return false;
-
-  return crypto.timingSafeEqual(expectedBuffer, signatureBuffer);
-}
-
 export async function POST(request: NextRequest) {
-  const rawBody = await request.text();
-  const signature = request.headers.get("x-chariow-signature");
-
-  if (!isValidSignature(rawBody, signature)) {
-    return NextResponse.json({ message: "Invalid signature" }, { status: 401 });
-  }
-
-  const payload = JSON.parse(rawBody);
+  const payload = await request.json();
   const event = payload.event;
 
   switch (event) {
