@@ -116,6 +116,62 @@ a {
   margin-bottom: 20px;
 }
 
+/* Checkout form */
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.form-row-split {
+  display: flex;
+  gap: 12px;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--foreground);
+  background: #ffffff;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-input-small {
+  max-width: 90px;
+  flex: none;
+}
+
+.checkout-form .btn {
+  width: 100%;
+}
+
+.form-message {
+  font-size: 14px;
+  color: var(--foreground);
+  background: #f4f4f4;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0;
+}
+
+.form-error {
+  font-size: 14px;
+  color: var(--accent-dark);
+  margin: 0;
+}
+
 .secondary-link {
   display: inline-block;
   font-size: 14px;

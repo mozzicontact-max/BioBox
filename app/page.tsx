@@ -1,3 +1,5 @@
+import CreditPurchaseForm from "./components/CreditPurchaseForm";
+
 export default function Home() {
   return (
     <div className="page">
@@ -21,9 +23,7 @@ export default function Home() {
               bio générée coûte 1 crédit.
             </p>
             <div className="hero-actions">
-              <button type="button" className="btn btn-primary">
-                Acheter des crédits
-              </button>
+              <CreditPurchaseForm />
             </div>
             <a href="#comment-ca-marche" className="secondary-link">
               Voir comment ça marche ↓
