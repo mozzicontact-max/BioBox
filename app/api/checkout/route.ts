@@ -5,6 +5,7 @@ export async function POST(request: NextRequest) {
     await request.json();
 
   const origin = new URL(request.url).origin;
+  const customerIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
 
   const chariowRes = await fetch("https://api.chariow.com/v1/checkout", {
     method: "POST",
@@ -22,6 +23,7 @@ export async function POST(request: NextRequest) {
         country_code: phoneCountryCode,
       },
       redirect_url: `${origin}/?paid=1`,
+      ...(customerIp && { customer_ip: customerIp }),
     }),
   });
 
