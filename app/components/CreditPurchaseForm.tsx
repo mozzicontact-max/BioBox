@@ -14,7 +14,7 @@ const initialState: FormState = {
   email: "",
   firstName: "",
   lastName: "",
-  phoneCountryCode: "+229",
+  phoneCountryCode: "BJ",
   phoneNumber: "",
 };
 
@@ -95,7 +95,7 @@ export default function CreditPurchaseForm() {
         <input
           type="text"
           name="phoneCountryCode"
-          placeholder="+229"
+          placeholder="BJ"
           required
           value={form.phoneCountryCode}
           onChange={handleChange}

@@ -31,10 +31,14 @@ export async function POST(request: NextRequest) {
     result = rawBody ? JSON.parse(rawBody) : {};
   } catch {
     return NextResponse.json(
-      { message: "Réponse invalide de Chariow", raw: rawBody },
+      { message: "Réponse invalide de Chariow" },
       { status: chariowRes.status || 502 }
     );
   }
 
-  return NextResponse.json(result.data ?? result, { status: chariowRes.status });
+  if (!chariowRes.ok) {
+    return NextResponse.json(result, { status: chariowRes.status });
+  }
+
+  return NextResponse.json(result.data, { status: chariowRes.status });
 }
